@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alexa Connections - AQI24</title>
+    <link rel="stylesheet" href="Styles1.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .alexa-section { padding: 60px 20px; max-width: 1200px; margin: 0 auto; }
+        .alexa-box { background: rgba(0,0,0,0.7); border: 1px solid rgba(255,255,255,0.12); border-radius: 15px; box-shadow: 0 8px 32px rgba(0,0,0,0.45); backdrop-filter: blur(8px); padding: 28px; }
+        .alexa-row { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 30px; align-items: center; }
+        .alexa-row.reverse { grid-template-columns: 0.8fr 1.2fr; }
+        .alexa-card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+        .alexa-card { background: rgba(255,255,255,0.08); border-left: 4px solid #4fc3f7; border-radius: 12px; padding: 20px; }
+        .alexa-card h4 { color: #4fc3f7; margin-bottom: 10px; }
+        .alexa-links a { display:inline-block; margin: 8px 10px 0 0; padding:10px 16px; border-radius:8px; background:#007bff; color:#fff; text-decoration:none; }
+        .alexa-links a:hover { background:#005fe0; }
+        .alexa-3d { width: 280px; max-width: 100%; filter: drop-shadow(0 10px 25px rgba(0,0,0,0.45)); transform: perspective(800px) rotateY(-12deg) rotateX(4deg); animation: floatTilt 6s ease-in-out infinite; }
+        @keyframes floatTilt { 0% { transform: perspective(800px) translateY(0) rotateY(-12deg) rotateX(4deg);} 50% { transform: perspective(800px) translateY(-10px) rotateY(-8deg) rotateX(2deg);} 100% { transform: perspective(800px) translateY(0) rotateY(-12deg) rotateX(4deg);} }
+        @media (max-width: 900px){ .alexa-row, .alexa-row.reverse { grid-template-columns: 1fr; } .alexa-card-grid { grid-template-columns: 1fr; } .alexa-section { padding: 40px 16px; } }
+        .alexa-heading { color:#4fc3f7; margin-bottom:14px; }
+        .alexa-subtle { color:#ddd; opacity:0.9; }
+    </style>
+</head>
+<body>
+    <div class="animated-bg"></div>
+    <nav class="navbar">
+        <div class="logo">AQI24</div>
+        <div class="nav-links" id="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="forecast.html">Forecast Weather</a>
+            <a href="TEMPO.html">TEMPO Data</a>
+            <a href="tempo-visualization.html">TEMPO Visualization</a>
+            <a href="Alexa.html" data-page="Alexa Connections">Alexa Connections</a>
+            <a href="login.html" class="login-btn" id="login-link">Log In</a>
+            <div class="profile-menu" id="profile-menu" style="display:none;">
+                <div class="profile-avatar" id="profile-avatar">U</div>
+                <div class="profile-dropdown" id="profile-dropdown">
+                    <div style="padding:8px 10px; color:#ccc;" id="profile-info">Signed in</div>
+                    <a href="#" id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Log out</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="alexa-section">
+            <div class="alexa-box">
+            <div class="alexa-row">
+                <div>
+                    <h2 class="alexa-heading"><i class="fa-solid fa-cloud"></i> What is Cloud Computing by AWS?</h2>
+                    <p class="alexa-subtle">Amazon Web Services (AWS) offers on-demand compute, storage, databases, and AI services so you can build and scale applications without buying servers. You pay only for what you use and choose fully managed services like <em>Amazon S3</em>, <em>Amazon EC2</em>, and <em>AWS Lambda</em> to accelerate delivery and reliability.</p>
+                    <div class="alexa-card-grid">
+                        <div class="alexa-card">
+                            <h4>Benefits</h4>
+                            <ul>
+                                <li>Scale up/down automatically</li>
+                                <li>High availability across regions</li>
+                                <li>Security and compliance built-in</li>
+                                <li>Pay-as-you-go cost model</li>
+                            </ul>
+                        </div>
+                        <div class="alexa-card">
+                            <h4>Popular Services</h4>
+                            <ul>
+                                <li>AWS Lambda (serverless compute)</li>
+                                <li>API Gateway (secure APIs)</li>
+                                <li>Amazon S3 (object storage)</li>
+                                <li>Amazon RDS (managed databases)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="alexa-links">
+                        <a href="https://aws.amazon.com/what-is-cloud-computing/" target="_blank" rel="noopener">AWS: What is Cloud Computing?</a>
+                        <a href="https://aws.amazon.com/free/" target="_blank" rel="noopener">AWS Free Tier</a>
+                    </div>
+                </div>
+                <div style="text-align:center;">
+                    <img class="alexa-3d" alt="Amazon Echo Pop" src="alexa.png"/>
+                </div>
+            </div>
+            </div>
+        </div>
+
+        <div class="alexa-section">
+            <div class="alexa-box">
+            <div class="alexa-row reverse">
+                <div style="text-align:center;">
+                    <img class="alexa-3d" alt="Alexa Logo" src="https://1000logos.net/wp-content/uploads/2020/08/Alexa-Logo-2021.png"/>
+                </div>
+                <div>
+                    <h2 class="alexa-heading"><i class="fa-solid fa-microphone"></i> What is Amazon Alexa?</h2>
+                    <p class="alexa-subtle">Alexa is Amazon’s voice AI that runs on Echo devices and in the Alexa mobile app. You can ask for weather, control smart home devices, and run custom skills built with the Alexa Skills Kit (ASK). Skills can call web APIs or AWS Lambda functions to return dynamic results.</p>
+                    <div class="alexa-links">
+                        <a href="https://www.amazon.com/alexa" target="_blank" rel="noopener">About Amazon Alexa</a>
+                        <a href="https://developer.amazon.com/en-US/alexa" target="_blank" rel="noopener">Alexa Skills Kit (ASK)</a>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+
+        <div class="alexa-section">
+            <div class="alexa-box">
+                <h2 class="alexa-heading"><i class="fa-solid fa-link"></i> Connect Alexa with Our Website (Weather & TEMPO)</h2>
+                <p class="alexa-subtle">You can create an Alexa custom skill that calls our site’s API to fetch weather or TEMPO data. For development, expose your local server with a secure public URL (e.g., <em>ngrok</em>) or deploy the backend to AWS (API Gateway + Lambda or EC2).</p>
+                <div class="alexa-card-grid">
+                    <div class="alexa-card">
+                        <h4>Setup Steps</h4>
+                        <ol>
+                            <li>Install the Amazon Alexa app and sign in.</li>
+                            <li>Create a new custom skill in the Alexa Developer Console.</li>
+                            <li>Define intents/utterances (e.g., “ask AQI24 for TEMPO NO2 on October 2 at 17:00”).</li>
+                            <li>Set your skill endpoint to HTTPS (API Gateway) or an AWS Lambda function that calls our backend.</li>
+                            <li>Return spoken text plus structured cards to the Alexa app.</li>
+                        </ol>
+                    </div>
+                    <div class="alexa-card">
+                        <h4>Helpful Links</h4>
+                        <ul>
+                            <li><a href="https://play.google.com/store/apps/details?id=com.amazon.dee.app" target="_blank" rel="noopener">Amazon Alexa App (Android)</a></li>
+                            <li><a href="https://apps.apple.com/app/amazon-alexa/id944011620" target="_blank" rel="noopener">Amazon Alexa App (iOS)</a></li>
+                            <li><a href="https://developer.amazon.com/en-US/docs/alexa/ask-overviews/what-is-the-alexa-skills-kit.html" target="_blank" rel="noopener">What is the Alexa Skills Kit?</a></li>
+                            <li><a href="https://docs.ngrok.com/getting-started/" target="_blank" rel="noopener">Expose local server with ngrok</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="alexa-section">
+            <div class="alexa-box">
+                <h2 class="alexa-heading"><i class="fa-solid fa-house-signal"></i> Implement Complex Programs and Automations</h2>
+                <p class="alexa-subtle">Go beyond Q&A with Alexa Routines, Smart Home Skills, and IoT integrations. For example, connect a smart window actuator and create an automation: if outside temperature is below 15°C and wind exceeds 20 km/h, Alexa triggers a routine to close the window.</p>
+                <div class="alexa-card-grid">
+                    <div class="alexa-card">
+                        <h4>Ways to Automate</h4>
+                        <ul>
+                            <li>Alexa Routines (time/location/device triggers)</li>
+                            <li>Smart Home Skill + device hub/plug/actuator</li>
+                            <li>AWS IoT Core + Lambda for custom device logic</li>
+                        </ul>
+                    </div>
+                    <div class="alexa-card">
+                        <h4>Official Docs</h4>
+                        <ul>
+                            <li><a href="https://www.amazon.com/b?node=21576558011" target="_blank" rel="noopener">Alexa Routines</a></li>
+                            <li><a href="https://developer.amazon.com/en-US/alexa/smarthome" target="_blank" rel="noopener">Alexa Smart Home Skills</a></li>
+                            <li><a href="https://aws.amazon.com/iot-core/" target="_blank" rel="noopener">AWS IoT Core</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About AQI24</h3>
+                <p>AQI24 is dedicated to providing accurate air quality forecasts using satellite data and advanced analytics to help communities breathe cleaner air.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="forecast.html"><i class="fas fa-chevron-right"></i> Forecast Weather</a></li>
+                    <li><a href="../tempo-visualization.html"><i class="fas fa-chevron-right"></i> TEMPO Visualization</a></li>
+                    <li><a href="login.html"><i class="fas fa-chevron-right"></i> Log In</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <div class="contact-info">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Assiut STEM School, Asyut, Egypt</span>
+                </div>
+                <div class="contact-info">
+                    <i class="fas fa-phone"></i>
+                    <span>+20 109 674 9447</span>
+                </div>
+                <div class="contact-info">
+                    <i class="fas fa-envelope"></i>
+                    <span>info@aqi24.com</span>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p>Subscribe to our newsletter for the latest updates on air quality and environmental news.</p>
+                <form>
+                    <div class="input-group">
+                        <input type="email" placeholder="Your Email" required style="width: 100%; padding: 10px; margin-top: 10px; border-radius: 5px; border: none;">
+                    </div>
+                    <button type="submit" class="btn" style="margin-top: 10px; width: 100%;">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 AQI24 Path to Clean Air. All Rights Reserved | NASA Space Apps Challenge</p>
+        </div>
+    </footer>
+
+    <script>
+        async function refreshAuthUI(){
+            try {
+                const resp = await fetch('http://localhost:5000/auth/me', { credentials: 'include' });
+                const data = await resp.json();
+                const loginLink = document.getElementById('login-link');
+                const profileMenu = document.getElementById('profile-menu');
+                const avatar = document.getElementById('profile-avatar');
+                const info = document.getElementById('profile-info');
+                if (data && data.authenticated){
+                    if (loginLink) loginLink.style.display = 'none';
+                    if (profileMenu) profileMenu.style.display = 'inline-block';
+                    const name = (data.username || (data.email||'U')).trim();
+                    avatar.textContent = (name[0]||'U').toUpperCase();
+                    if (info) info.textContent = `${data.username || ''} ${data.email ? '('+data.email+')':''}`.trim();
+                } else {
+                    if (loginLink) loginLink.style.display = 'inline-block';
+                    if (profileMenu) profileMenu.style.display = 'none';
+                }
+            } catch (err) {
+                console.error('Auth check failed:', err);
+            }
+        }
+
+        async function doLogout(){
+            try {
+                await fetch('http://localhost:5000/auth/logout', { method:'POST', credentials:'include' });
+                window.location.href = 'index.html';
+            } catch (err) {
+                alert('Logout failed');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            refreshAuthUI();
+            const logoutBtn = document.getElementById('logout-btn');
+            if (logoutBtn) logoutBtn.addEventListener('click', (e) => { e.preventDefault(); doLogout(); });
+            const avatar = document.getElementById('profile-avatar');
+            const dropdown = document.getElementById('profile-dropdown');
+            if (avatar && dropdown) {
+                avatar.addEventListener('click', () => dropdown.classList.toggle('show'));
+                document.addEventListener('click', (e) => {
+                    if (!e.target.closest('.profile-menu')) dropdown.classList.remove('show');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+

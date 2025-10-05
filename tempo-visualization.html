@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AQI24 Path to Clean Air</title>
+    <link rel="stylesheet" href="AQI24-main/Styles1.css">
+    <link rel="stylesheet" href="assets/css/tempo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Leaflet CSS for map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style></style>
+</head>
+<body>
+    <div class="animated-bg"></div>
+
+    <nav class="navbar">
+        <div class="logo">AQI24</div>
+        <div class="nav-links" id="nav-links">
+            <a href="AQI24-main/index.html">Home</a>
+            <a href="AQI24-main/about.html">About Us</a>
+            <a href="AQI24-main/forecast.html">Forecast Weather</a>
+            <a href="AQI24-main/TEMPO.html">TEMPO Data</a>
+            <a href="tempo-visualization.html">TEMPO Visualization</a>
+            <a href="AQI24-main/Alexa.html" data-page="Alexa Connections">Alexa Connections</a>
+            <a href="AQI24-main/login.html" class="login-btn" id="login-link">Log In</a>
+            <div class="profile-menu" id="profile-menu" style="display:none;">
+                <div class="profile-avatar" id="profile-avatar">U</div>
+                <div class="profile-dropdown" id="profile-dropdown">
+                    <div style="padding:8px 10px; color:#ccc;" id="profile-info">Signed in</div>
+                    <a href="#" id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Log out</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <!-- <div id="home-page" class="page-container">
+            <header class="hero">
+                <h1>AQI24 Path to Clean Air</h1>
+                <p>Harnessing satellite intelligence to shape cleaner, safer skies</p>
+                <a href="#pollution-info" class="btn">Learn More</a>
+            </header>
+
+            <section id="pollution-info" class="pollution-section">
+                <h2>What is Air Pollution?</h2>
+                <div class="pollution-content">
+                    <div class="text">
+                        <h3>Understanding Air Pollution</h3>
+                        <p>Air pollution means the presence of harmful substances in the air we breathe. These substances can be gases, smoke, dust, or chemicals released from cars, factories, burning fuel, and even natural events like volcanoes. When the air becomes polluted, it loses its purity and can cause serious harm to people, animals, and plants.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="effects-section">
+                <h2>Air Pollution Effects</h2>
+                <div class="effects-cards">
+                    <div class="card">
+                        <h3>Health Impact</h3>
+                        <p>Air pollution makes the air unsafe to breathe, leading to problems like coughing, asthma, and heart diseases. Over time, it can reduce life quality and even shorten people's lives.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Environmental Damage</h3>
+                        <p>Dirty air harms plants, animals, and water. Crops may grow weaker, forests can be destroyed, and wildlife may suffer when their natural balance is disturbed.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Climate Change</h3>
+                        <p>Air pollution adds harmful gases to the atmosphere, trapping heat and causing global warming. This leads to extreme weather, melting ice, and rising sea levels.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="world-section">
+                <h2>Air Pollution Effects in the World</h2>
+                <div class="world-content">
+                    <div class="world-graph">
+                        <img src="Global Air Quality Challenges.png" alt="World Air Pollution Graph">
+                    </div>
+                    <div class="world-explanation">
+                        <h3>Global Air Quality Challenges</h3>
+                        <p>This chart shows global death rates from air pollution between 1990 and 2021. It covers three sources: outdoor ozone pollution, outdoor particulate pollution, and indoor air pollution from fuels. In 1990, the rate was about 180 deaths per 100,000 people, but it fell to nearly 100 by 2021, showing clear progress.</p>
+                        <p>Indoor air pollution was the main cause in the 1990s but dropped sharply as cleaner cooking and heating methods spread. Outdoor particulate pollution also declined but remains dangerous, as tiny particles damage the lungs and heart. Outdoor ozone pollution is smaller but has stayed almost constant over time.</p>
+                        <p>Overall, the chart shows big improvements, especially indoors, but outdoor pollution is still a serious challenge. Stronger policies to cut emissions and expand clean energy are needed to protect health worldwide. Air pollution remains one of the biggest global health threats, and progress must continue to ensure safe air for everyone.</p>
+                    </div>
+                </div>
+                <div class="world-points">
+                    <div class="world-point">
+                        <h4>Health Impact</h4>
+                        <p>Air pollution is linked to respiratory diseases, cardiovascular problems, and increased risk of stroke. Children and the elderly are particularly vulnerable to its effects.</p>
+                    </div>
+                    <div class="world-point">
+                        <h4>Economic Costs</h4>
+                        <p>The global economic cost of air pollution is estimated at over $5 trillion annually, including healthcare expenses and lost productivity.</p>
+                    </div>
+                    <div class="world-point">
+                        <h4>Environmental Damage</h4>
+                        <p>Air pollution contributes to acid rain, damages ecosystems, reduces crop yields, and accelerates climate change through greenhouse gas emissions.</p>
+                    </div>
+                </div>
+            </section>
+
+                <section class="learn-more-section">
+                    <a href="https://ourworldindata.org/grapher/death-rate-by-source-from-air-pollution?time=earliest..2021" class="btn" target="_blank">
+                        Global Air Quality Challenges
+                    </a>
+                </section>
+
+            <section class="egypt-section">
+                <h2>Air Pollution Effects in Egypt</h2>
+                <div class="egypt-content">
+                    <div class="egypt-graph">
+                        <img src="air.png" alt="Egypt Air Pollution Graph">
+                    </div>
+                    <div class="egypt-explanation">
+                        <h3>Egypt's Air Quality Challenges</h3>
+                        <p>The pie chart shows the status of air quality in different levels. The largest share, 38%, is in the "Emergency" category, which means the air was extremely polluted and unsafe. Another 25% falls under "Alert," also showing dangerous pollution levels.</p>
+                        <p>At the same time, 25% of the readings were "Normal," where the air quality was acceptable, and 12% were in the "Attention" category, which means pollution was moderate but still concerning.</p>
+                        <p>No data was recorded for "Clean," "Moderate," or "Warning," all standing at 0%. This highlights that safe and fresh air was almost absent, while most of the time air pollution was harmful.</p>
+                    </div>
+                </div>
+                <div class="egypt-points">
+                    <div class="egypt-point">
+                        <h4>Urban Centers</h4>
+                        <p>Cairo and other major cities experience high levels of pollution due to traffic congestion and industrial activities. The high population density and aging vehicle fleet contribute significantly to poor air quality in urban areas.</p>
+                    </div>
+                    <div class="egypt-point">
+                        <h4>Agricultural Impact</h4>
+                        <p>Seasonal burning of agricultural waste, particularly rice straw, contributes significantly to air pollution, especially during specific months. This practice releases large amounts of particulate matter and harmful gases into the atmosphere.</p>
+                    </div>
+                    <div class="egypt-point">
+                        <h4>Health Consequences</h4>
+                        <p>Respiratory illnesses have increased in areas with poor air quality, affecting vulnerable populations the most. Children, the elderly, and those with pre-existing conditions face the highest risk from prolonged exposure to polluted air.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="learn-more-section">
+                <a href="https://www.scirp.org/journal/paperinformation?paperid=88413" class="btn" target="_blank">Egypt's Air Quality Challenges</a>
+            </section>
+        </div> 
+
+         <div id="about-page" class="page-container">
+            <section class="section">
+                <h2>About Us</h2>
+                <div class="about-content">
+                    <img src="logo.jpg" alt="AQI24 Logo">
+                    <div class="text">
+                        <h3>AQI24</h3>
+                        <p>We are a team in the NASA Space Apps Challenge, working on the Challenge: "From EarthData to Active Cloud Computing with Earth Observation Data for Preaching Cleaves, Safer Sides." Our project uses TEMPO satellite data and cloud computing to monitor and predict air quality, helping communities move toward a cleaner, safer future.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="vision-section">
+                <h2>Our Vision</h2>
+                <div class="vision-cards">
+                    <div class="card">
+                        <h3>Cleaner Sides for All</h3>
+                        <p>We envision a world where every community has access to accurate air quality insights. By combining satellites, we aim to build healthier, safe environments for people everywhere.</p>
+                    </div>
+                    <div class="card">
+                        <h3>From Data to Action</h3>
+                        <p>Our vision is to transform earth observation data into meaningful solutions. We come to bridge the gap between our scientific knowledge and everyday decisions that protect our planet.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Breathing the Future</h3>
+                        <p>We believe in using innovation to secure clouds for our generation ahead. Through advanced analysis of satellite and ground data, we empower communities to understand, predict, and improve air quality.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="team-section">
+                <h2>Our Team</h2>
+                <div class="team-grid">
+                    <div class="team-row">
+                        <div class="team-member">
+                            <div class="member-image" style="background-image: url('https://media.licdn.com/dms/image/v2/D4E03AQHXeIX2731ZVg/profile-displayphoto-scale_400_400/B4EZi7_W2nGYAg-/0/1755500608765?e=1761782400&v=beta&t=tGz8d0UwWVwiP14EtSAHb4HTmBZjaXZNHscqLsF5Rfc')"></div>
+                            <h4>Amr Mousa</h4>
+                        </div>
+                        <div class="team-member">
+                            <div class="member-image" style="background-image: url('https://media.licdn.com/dms/image/v2/D4E03AQHTzN5oIA2TJg/profile-displayphoto-scale_400_400/B4EZgX9ZD_GYAg-/0/1752748628890?e=1761782400&v=beta&t=M_fyIMNFJWaI5CiGwPLTnLh_5enSr4PqASt0_wOCJPs')"></div>
+                            <h4>Radwan Yahia</h4>
+                        </div>
+                        <div class="team-member">
+                            <div class="member-image" style="background-image: url('https://media.licdn.com/dms/image/v2/D4D03AQFMDbEhxkuNBw/profile-displayphoto-scale_400_400/B4DZhHzMm0GsAg-/0/1753551261346?e=1761782400&v=beta&t=KtiK5piHJsCylOQAN940ujMvhsoqF_tTqewgjpPuX1I')"></div>
+                            <h4>Ahmed Mohamed</h4>
+                        </div>
+                        <div class="team-member">
+                            <div class="member-image" style="background-image: url('profile.png')"></div>
+                            <h4>Salma Ahmed</h4>
+                        </div>
+                    </div>
+                    <div class="team-row">
+                        <div class="team-member">
+                            <div class="member-image" style="background-image: url('profile.png')"></div>
+                            <h4>Sama Esmaeil</h4>
+                        </div>
+                        <div class="team-member">
+                            <div class="member-image" style="background-image: url('profile.png')"></div>
+                            <h4>Habiba Ahmed</h4>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="login-page" class="page-container">
+            <div class="login-box">
+                <h2>Log In</h2>
+                <form>
+                    <div class="input-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn">LOG IN</button>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </form>
+            </div>
+        </div>-->
+
+        <div id="forecast-page" class="page-container active">
+            <div class="forecast-box">
+                <h2 style="text-align: center; color: #fff; margin-bottom: 20px;">TEMPO Data Visualization</h2>
+                <p style="text-align: center; color: #ddd; margin-bottom: 30px;">
+                    Tropospheric Emissions: Monitoring of Pollution - Real-time Air Quality Data from NASA's TEMPO Satellite
+                </p>
+                
+                <div class="tempo-controls">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                        <div>
+                            <label for="pollutant"><i class="fas fa-smog"></i> Pollutant Type</label>
+                            <select id="pollutant">
+                                <option value="NO2">NO₂ - Nitrogen Dioxide (Traffic/Industrial)</option>
+                                <option value="O3">O₃ - Ozone (Smog/Photochemical)</option>
+                                <option value="HCHO">HCHO - Formaldehyde (Fires/VOCs)</option>
+                                <option value="SO2">SO₂ - Sulfur Dioxide (Volcanoes/Coal)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="region"><i class="fas fa-map-marked-alt"></i> Focus Area</label>
+                            <select id="region" onchange="zoomToRegion(this.value)">
+                                <option value="north_america">North America (Full Coverage)</option>
+                                <optgroup label="🇺🇸 United States - Major Cities">
+                                    <option value="nyc">New York City</option>
+                                    <option value="la">Los Angeles</option>
+                                    <option value="chicago">Chicago</option>
+                                    <option value="houston">Houston</option>
+                                    <option value="phoenix">Phoenix</option>
+                                    <option value="philadelphia">Philadelphia</option>
+                                    <option value="san_antonio">San Antonio</option>
+                                    <option value="san_diego">San Diego</option>
+                                    <option value="dallas">Dallas</option>
+                                    <option value="seattle">Seattle</option>
+                                </optgroup>
+                                <optgroup label="🇺🇸 United States - Regions">
+                                    <option value="northeast">Northeast US</option>
+                                    <option value="southeast">Southeast US</option>
+                                    <option value="midwest">Midwest US</option>
+                                    <option value="southwest">Southwest US</option>
+                                    <option value="west_coast">West Coast</option>
+                                    <option value="california">California</option>
+                                    <option value="texas">Texas</option>
+                                    <option value="florida">Florida</option>
+                                </optgroup>
+                                <optgroup label="🇨🇦 Canada">
+                                    <option value="toronto">Toronto</option>
+                                    <option value="vancouver">Vancouver</option>
+                                    <option value="montreal">Montreal</option>
+                                    <option value="eastern_canada">Eastern Canada</option>
+                                </optgroup>
+                                <optgroup label="🇲🇽 Mexico">
+                                    <option value="mexico_city">Mexico City</option>
+                                    <option value="guadalajara">Guadalajara</option>
+                                    <option value="monterrey">Monterrey</option>
+                                </optgroup>
+                                <optgroup label="🌎 Other Regions">
+                                    <option value="caribbean">Caribbean</option>
+                                    <option value="central_america">Central America</option>
+                                    <option value="great_lakes">Great Lakes Region</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px;">
+                        <div>
+                            <label for="date"><i class="fas fa-calendar"></i> Date</label>
+                            <select id="date" name="date" required>
+                                <option value="">Select date</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="time"><i class="fas fa-clock"></i> Time (UTC)</label>
+                            <select id="time" name="time">
+                                <option value="">Select time</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="dataMode"><i class="fas fa-layer-group"></i> Display Mode</label>
+                            <select id="dataMode">
+                                <option value="overlay">Colored Overlay</option>
+                                <option value="heatmap">Heatmap</option>
+                                <option value="contours">Contour Lines</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button class="btn" id="loadTempoData" style="width: 100%; margin-top: 15px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); font-size: 16px; padding: 12px;">
+                        <i class="fas fa-satellite"></i> Load TEMPO Data
+                    </button>
+                </div>
+
+                <div style="position: relative; min-height: 640px; border: 2px solid #3498db; border-radius: 10px; padding: 5px; background: rgba(255,255,255,0.05);">
+                    <div class="loading-overlay" id="loadingOverlay">
+                        <div style="text-align: center; color: white;">
+                            <div class="spinner"></div>
+                            <p style="margin-top: 20px;">Loading TEMPO data...</p>
+                        </div>
+                    </div>
+                    <div id="tempo-map" style="border: 2px solid #fff; background: #e0e0e0;">
+                        <!-- Map loads here -->
+                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #666; font-size: 14px; z-index: 0; text-align: center;">
+                            <i class="fas fa-map-marked-alt" style="font-size: 48px; margin-bottom: 10px; display: block;"></i>
+                            Map loading...
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-section" id="dataInfo" style="margin-top: 20px; background: rgba(46, 204, 113, 0.1); border: 2px solid #2ecc71;">
+                    <h3 style="color: #2ecc71;"><i class="fas fa-info-circle"></i> Data Information</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div>
+                            <p><strong><i class="fas fa-flask"></i> Pollutant:</strong> <span id="info-pollutant">Select data to view</span></p>
+                            <p><strong><i class="fas fa-calendar-alt"></i> Date/Time:</strong> <span id="info-datetime">N/A</span></p>
+                            <p><strong><i class="fas fa-map"></i> Coverage:</strong> <span id="info-coverage">North America</span></p>
+                        </div>
+                        <div>
+                            <p><strong><i class="fas fa-ruler"></i> Resolution:</strong> <span id="info-resolution">2.0 × 4.5 km</span></p>
+                            <p><strong><i class="fas fa-chart-bar"></i> Average:</strong> <span id="info-average">N/A</span></p>
+                            <p><strong><i class="fas fa-traffic-light"></i> Status:</strong> <span id="info-status" style="font-weight: bold;">Ready</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pollutant Information Panel -->
+                <div class="results-section" id="pollutantInfo" style="margin-top: 20px; background: linear-gradient(135deg, rgba(155, 89, 182, 0.2), rgba(142, 68, 173, 0.2)); border: 2px solid #9b59b6;">
+                    <h3 style="color: #9b59b6;"><i class="fas fa-atom"></i> About This Pollutant</h3>
+                    <div id="pollutant-description">
+                        <p><strong><i class="fas fa-industry"></i> Sources:</strong> <span id="poll-sources">Select a pollutant to view information</span></p>
+                        <p><strong><i class="fas fa-heartbeat"></i> Health Effects:</strong> <span id="poll-health">N/A</span></p>
+                        <p><strong><i class="fas fa-chart-line"></i> Typical Levels:</strong> <span id="poll-levels">N/A</span></p>
+                        <p><strong><i class="fas fa-clock"></i> Peak Hours:</strong> <span id="poll-peak">N/A</span></p>
+                        <p style="padding: 10px; background: rgba(0,0,0,0.2); border-radius: 5px; margin-top: 10px;">
+                            <strong><i class="fas fa-satellite"></i> Data Availability:</strong> 
+                            <span id="poll-availability" style="font-weight: bold;">N/A</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Location Query Panel -->
+                <div class="results-section" id="locationInfo" style="margin-top: 20px; display:none; background: linear-gradient(135deg, rgba(52, 152, 219, 0.2), rgba(41, 128, 185, 0.2)); border: 2px solid #3498db;">
+                    <h3 style="color: #3498db;"><i class="fas fa-map-marker-alt"></i> Location Query Data</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div>
+                            <p><strong><i class="fas fa-map-pin"></i> Latitude:</strong> <span id="loc-lat">N/A</span></p>
+                            <p><strong><i class="fas fa-map-pin"></i> Longitude:</strong> <span id="loc-lon">N/A</span></p>
+                        </div>
+                        <div>
+                            <p><strong><i class="fas fa-vial"></i> Value:</strong> <span id="loc-value">Click on map</span></p>
+                            <p><strong><i class="fas fa-heartbeat"></i> Air Quality:</strong> <span id="loc-quality">N/A</span></p>
+                        </div>
+                </div>
+                    <p style="font-size: 12px; color: #ddd; margin-top: 10px; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px;">
+                        <i class="fas fa-info-circle"></i> Click anywhere on colored areas to query specific location values
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About AQI24</h3>
+                <p>AQI24 is dedicated to providing accurate air quality forecasts using satellite data and advanced analytics to help communities breathe cleaner air.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html" data-page="home-page"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="about.html" data-page="about-page"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="forecast.html" data-page="forecast-page"><i class="fas fa-chevron-right"></i> Forecast Weather</a></li>
+                    <li><a href="login.html" data-page="login-page"><i class="fas fa-chevron-right"></i> Log In</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <div class="contact-info">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Assiut STEM School, Asyut, Egypt</span>
+                </div>
+                <div class="contact-info">
+                    <i class="fas fa-phone"></i>
+                    <span>+20 109 674 9447</span>
+                </div>
+                <div class="contact-info">
+                    <i class="fas fa-envelope"></i>
+                    <span>info@aqi24.com</span>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p>Subscribe to our newsletter for the latest updates on air quality and environmental news.</p>
+                <form>
+                    <div class="input-group">
+                        <input type="email" placeholder="Your Email" required style="width: 100%; padding: 10px; margin-top: 10px; border-radius: 5px; border: none;">
+                    </div>
+                    <button type="submit" class="btn" style="margin-top: 10px; width: 100%;">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 AQI24 Path to Clean Air. All Rights Reserved | NASA Space Apps Challenge</p>
+        </div>
+    </footer>
+
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <script>
+        // Initialize map centered on North America (TEMPO coverage area)
+        let map;
+        let currentLayer = null;
+        let legend = null;
+        let locationMarker = null;  // For click-to-query marker
+        let currentPollutant = 'NO2';  // Track current pollutant
+
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('='.repeat(60));
+            console.log('🚀 TEMPO VISUALIZATION STARTING...');
+            console.log('='.repeat(60));
+            
+            // Check if map container exists
+            const mapContainer = document.getElementById('tempo-map');
+            console.log('📍 Map container element:', mapContainer);
+            console.log('📍 Container dimensions:', {
+                width: mapContainer?.offsetWidth,
+                height: mapContainer?.offsetHeight,
+                display: window.getComputedStyle(mapContainer)?.display,
+                visibility: window.getComputedStyle(mapContainer)?.visibility
+            });
+            
+            // Initialize Leaflet map
+            console.log('🗺️ Initializing Leaflet map...');
+            try {
+                map = L.map('tempo-map').setView([39.8283, -98.5795], 4); // Center of USA
+                console.log('✅ Map initialized successfully!', map);
+                console.log('📏 Map size:', map.getSize());
+            } catch (error) {
+                console.error('❌ Map initialization FAILED:', error);
+                alert('Map failed to initialize! Check console for details.');
+                return;
+            }
+            
+            // Add base map layer (OpenStreetMap)
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors',
+                maxZoom: 19
+            }).addTo(map);
+
+            // Add TEMPO coverage area outline
+            const tempoBox = L.rectangle([
+                [15, -140],  // Southwest corner
+                [60, -50]    // Northeast corner
+            ], {
+                color: '#3498db',
+                weight: 2,
+                fillOpacity: 0.05,
+                dashArray: '5, 5'
+            }).addTo(map);
+            
+            tempoBox.bindPopup('<strong>TEMPO Coverage Area</strong><br>North America');
+
+            // Populate date/time selects dynamically from backend
+            const polSelect = document.getElementById('pollutant');
+            const dateSelect = document.getElementById('date');
+            const timeSelect = document.getElementById('time');
+
+            async function populateDateTimes() {
+                // Clear
+                dateSelect.innerHTML = '<option value="">Select date</option>';
+                timeSelect.innerHTML = '<option value="">Select time</option>';
+
+                try {
+                    const API_ENDPOINT = 'http://localhost:5000';
+                    const pol = polSelect.value;
+                    const resp = await fetch(`${API_ENDPOINT}/available-datetimes?pollutant=${encodeURIComponent(pol)}`);
+                    if (!resp.ok) return;
+                    const data = await resp.json();
+                    const items = data.dates || [];
+                    // Fill dates
+                    items.forEach(item => {
+                        const opt = document.createElement('option');
+                        opt.value = item.date;
+                        opt.textContent = item.date;
+                        dateSelect.appendChild(opt);
+                    });
+                    // When date changes, fill times
+                    dateSelect.onchange = () => {
+                        const selected = items.find(x => x.date === dateSelect.value);
+                        timeSelect.innerHTML = '<option value="">Select time</option>';
+                        if (selected) {
+                            selected.times.forEach(t => {
+                                const topt = document.createElement('option');
+                                topt.value = t;
+                                topt.textContent = t;
+                                timeSelect.appendChild(topt);
+                            });
+                        }
+                    };
+
+                    // Auto-select first available date/time to make it immediately usable
+                    if (items.length > 0) {
+                        dateSelect.value = items[0].date;
+                        const selected = items[0];
+                        if (selected && selected.times.length > 0) {
+                            timeSelect.innerHTML = '<option value="">Select time</option>';
+                            selected.times.forEach(t => {
+                                const topt = document.createElement('option');
+                                topt.value = t;
+                                topt.textContent = t;
+                                timeSelect.appendChild(topt);
+                            });
+                            timeSelect.value = selected.times[0];
+                        }
+                    }
+                } catch (e) {
+                    console.warn('Failed to load available datetimes', e);
+                }
+            }
+
+            polSelect.addEventListener('change', () => {
+                updatePollutantInfo(polSelect.value);
+                populateDateTimes();
+            });
+            // Initial population
+            populateDateTimes();
+
+            // Force map to recalculate size after DOM fully loaded
+            setTimeout(() => {
+                map.invalidateSize();
+                console.log('Map size invalidated/refreshed');
+            }, 250);
+
+            // Load data button event
+            document.getElementById('loadTempoData').addEventListener('click', loadTempoData);
+
+            // Add map click event for location queries
+            map.on('click', onMapClick);
+
+            // Add legend control
+            createLegend();
+        });
+
+        // Region coordinates for zooming
+        const regions = {
+            north_america: {center: [39.8283, -98.5795], zoom: 4},
+            // US Major Cities
+            nyc: {center: [40.7128, -74.0060], zoom: 10},
+            la: {center: [34.0522, -118.2437], zoom: 10},
+            chicago: {center: [41.8781, -87.6298], zoom: 10},
+            houston: {center: [29.7604, -95.3698], zoom: 10},
+            phoenix: {center: [33.4484, -112.0740], zoom: 10},
+            philadelphia: {center: [39.9526, -75.1652], zoom: 10},
+            san_antonio: {center: [29.4241, -98.4936], zoom: 10},
+            san_diego: {center: [32.7157, -117.1611], zoom: 10},
+            dallas: {center: [32.7767, -96.7970], zoom: 10},
+            seattle: {center: [47.6062, -122.3321], zoom: 10},
+            // US Regions
+            northeast: {center: [42.5, -75.0], zoom: 6},
+            southeast: {center: [33.0, -83.0], zoom: 6},
+            midwest: {center: [43.0, -93.0], zoom: 6},
+            southwest: {center: [34.0, -111.0], zoom: 6},
+            west_coast: {center: [38.0, -121.0], zoom: 6},
+            california: {center: [36.7783, -119.4179], zoom: 7},
+            texas: {center: [31.0, -100.0], zoom: 6},
+            florida: {center: [27.6648, -81.5158], zoom: 7},
+            // Canada
+            toronto: {center: [43.6532, -79.3832], zoom: 10},
+            vancouver: {center: [49.2827, -123.1207], zoom: 10},
+            montreal: {center: [45.5017, -73.5673], zoom: 10},
+            eastern_canada: {center: [50.0, -75.0], zoom: 5},
+            // Mexico
+            mexico_city: {center: [19.4326, -99.1332], zoom: 10},
+            guadalajara: {center: [20.6597, -103.3496], zoom: 10},
+            monterrey: {center: [25.6866, -100.3161], zoom: 10},
+            // Other
+            caribbean: {center: [18.0, -75.0], zoom: 6},
+            central_america: {center: [12.0, -86.0], zoom: 6},
+            great_lakes: {center: [45.0, -84.0], zoom: 6}
+        };
+
+        function zoomToRegion(regionKey) {
+            const region = regions[regionKey];
+            if (region && map) {
+                map.setView(region.center, region.zoom);
+                document.getElementById('info-coverage').textContent = 
+                    regionKey.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+                console.log('🗺️ Zoomed to:', regionKey, region);
+            }
+        }
+
+        function createLegend() {
+            legend = L.control({position: 'bottomright'});
+            
+            legend.onAdd = function(map) {
+                const div = L.DomUtil.create('div', 'legend');
+                div.innerHTML = '<h4>Concentration Scale</h4>' +
+                    '<div class="legend-item"><div class="legend-color" style="background: #00ff00"></div>Low</div>' +
+                    '<div class="legend-item"><div class="legend-color" style="background: #ffff00"></div>Moderate</div>' +
+                    '<div class="legend-item"><div class="legend-color" style="background: #ff9900"></div>High</div>' +
+                    '<div class="legend-item"><div class="legend-color" style="background: #ff0000"></div>Very High</div>' +
+                    '<div class="legend-item"><div class="legend-color" style="background: #990099"></div>Extreme</div>';
+                return div;
+            };
+            
+            legend.addTo(map);
+        }
+
+        function onMapClick(e) {
+            const lat = e.latlng.lat.toFixed(6);
+            const lon = e.latlng.lng.toFixed(6);
+            
+            console.log('Map clicked at:', lat, lon);
+            
+            // Update location marker
+            if (locationMarker) {
+                map.removeLayer(locationMarker);
+            }
+            
+            // Create custom marker icon
+            const markerIcon = L.icon({
+                iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png',
+                shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png',
+                iconSize: [25, 41],
+                iconAnchor: [12, 41],
+                popupAnchor: [1, -34],
+                shadowSize: [41, 41]
+            });
+            
+            locationMarker = L.marker([lat, lon], {icon: markerIcon}).addTo(map);
+            
+            // Query data at this location
+            queryLocationData(lat, lon);
+        }
+
+        function queryLocationData(lat, lon) {
+            // Show location info panel
+            document.getElementById('locationInfo').style.display = 'block';
+            document.getElementById('loc-lat').textContent = lat + '°';
+            document.getElementById('loc-lon').textContent = lon + '°';
+            document.getElementById('loc-value').textContent = 'Querying...';
+            document.getElementById('loc-quality').textContent = 'Calculating...';
+            
+            console.log('Querying location:', lat, lon);
+            
+            // Query the current data layer for value at this location
+            if (currentLayer && currentLayer.getLayers) {
+                const layers = currentLayer.getLayers();
+                let found = false;
+                
+                console.log('Searching', layers.length, 'layers for data at clicked location');
+                
+                for (let layer of layers) {
+                    if (layer.feature && layer.feature.geometry) {
+                        // Check if point is inside this polygon
+                        if (isPointInPolygon([parseFloat(lat), parseFloat(lon)], layer)) {
+                            const rawValue = layer.feature.properties.value;
+                            const unit = getPollutantUnit(currentPollutant);
+                            const normalizedValue = normalizeValue(rawValue, currentPollutant);
+                            const quality = getAirQualityLevel(normalizedValue);
+                            const qualityColor = getQualityColor(quality);
+                            
+                            console.log('Found data at location!', {rawValue, normalizedValue, quality});
+                            
+                            document.getElementById('loc-value').textContent = `${rawValue.toExponential(2)} ${unit}`;
+                            document.getElementById('loc-quality').textContent = quality;
+                            document.getElementById('loc-quality').style.color = qualityColor;
+                            document.getElementById('loc-quality').style.fontWeight = 'bold';
+                            
+                            // Update marker popup
+                            locationMarker.bindPopup(
+                                `<div style="min-width: 220px;">` +
+                                `<strong style="font-size: 16px;">📍 Location Query</strong><br>` +
+                                `<strong>Coordinates:</strong><br>` +
+                                `Lat: ${lat}°<br>` +
+                                `Lon: ${lon}°<br>` +
+                                `<hr style="margin: 5px 0;">` +
+                                `<strong>${currentPollutant}:</strong> ${rawValue.toExponential(2)} ${unit}<br>` +
+                                `<strong>Air Quality:</strong> <span style="color: ${qualityColor}; font-weight: bold; font-size: 14px;">${quality}</span><br>` +
+                                `<hr style="margin: 5px 0;">` +
+                                `<small style="color: #666;">Click other locations to compare!</small>` +
+                                `</div>`
+                            ).openPopup();
+                            
+                            found = true;
+                            break;
+                        }
+                    }
+                }
+                
+                if (!found) {
+                    console.warn('No data found at clicked location');
+                    document.getElementById('loc-value').textContent = 'No data at this location';
+                    document.getElementById('loc-quality').textContent = 'N/A';
+                    document.getElementById('loc-quality').style.color = '';
+                    locationMarker.bindPopup(
+                        `<strong>📍 Location Query</strong><br>` +
+                        `Lat: ${lat}°<br>` +
+                        `Lon: ${lon}°<br>` +
+                        `<em>No data available at this location</em><br>` +
+                        `<small>Try clicking on colored areas</small>`
+                    ).openPopup();
+                }
+            } else {
+                console.warn('No data layer loaded yet');
+                document.getElementById('loc-value').textContent = 'Load data first';
+                document.getElementById('loc-quality').textContent = 'N/A';
+            }
+        }
+
+        function isPointInPolygon(latlng, layer) {
+            // Use Leaflet's built-in point-in-polygon check
+            if (layer.getBounds) {
+                return layer.getBounds().contains(latlng);
+            }
+            return false;
+        }
+
+        function getAirQualityLevel(value) {
+            // Simplified AQI categorization based on normalized value
+            if (value > 80) return 'Hazardous';
+            if (value > 60) return 'Very Unhealthy';
+            if (value > 40) return 'Unhealthy';
+            if (value > 20) return 'Moderate';
+            return 'Good';
+        }
+
+        function getQualityColor(quality) {
+            const colors = {
+                'Good': '#00ff00',
+                'Moderate': '#ffff00',
+                'Unhealthy': '#ff9900',
+                'Very Unhealthy': '#ff0000',
+                'Hazardous': '#990099'
+            };
+            return colors[quality] || '#cccccc';
+        }
+
+        // Pollutant information database
+        const pollutantInfo = {
+            NO2: {
+                sources: "Vehicle exhaust, power plants, industrial combustion, shipping",
+                health: "Respiratory irritation, reduced lung function, increased asthma attacks",
+                levels: "Urban: 2-5×10¹⁵, Rural: 5-10×10¹⁴ molecules/cm²",
+                peak: "Morning rush (7-9 AM) and evening rush (5-7 PM local time)",
+                availability: "✅ EXCELLENT - Daily data available, most reliable TEMPO product"
+            },
+            O3: {
+                sources: "Photochemical reactions between NOx and VOCs in sunlight",
+                health: "Lung tissue damage, breathing difficulty, aggravated respiratory diseases",
+                levels: "Background: 20-40 DU, Polluted: 40-80 DU",
+                peak: "Afternoon (1-5 PM local time) when sunlight is strongest",
+                availability: "✅ GOOD - Daily data during daylight hours (13:00-21:00 UTC)"
+            },
+            HCHO: {
+                sources: "VOC oxidation, wildfires, industrial emissions, vehicle exhaust",
+                health: "Eye and throat irritation, respiratory issues, potential carcinogen",
+                levels: "Clean: 1-5×10¹⁴, Fires: >5×10¹⁵ molecules/cm²",
+                peak: "Variable - spikes during wildfires and high industrial activity",
+                availability: "⚠️ MODERATE - Available for most dates, may have gaps"
+            },
+            SO2: {
+                sources: "Coal/oil burning, volcanic eruptions, metal smelting, shipping fuel",
+                health: "Breathing problems, respiratory illness, acid rain formation",
+                levels: "Clean: 0-5 DU, Industrial/Volcanic: 10-50+ DU",
+                peak: "Industrial operating hours, volcanic eruptions",
+                availability: "❌ LIMITED - Only during volcanic events or special campaigns. Try NO₂ or O₃ instead!"
+            }
+        };
+
+        function updatePollutantInfo(pollutant) {
+            const info = pollutantInfo[pollutant];
+            if (info) {
+                document.getElementById('poll-sources').textContent = info.sources;
+                document.getElementById('poll-health').textContent = info.health;
+                document.getElementById('poll-levels').textContent = info.levels;
+                document.getElementById('poll-peak').textContent = info.peak;
+                
+                // Add availability warning
+                const availabilityEl = document.getElementById('poll-availability');
+                if (availabilityEl) {
+                    availabilityEl.textContent = info.availability;
+                    // Color code based on availability
+                    if (info.availability.includes('EXCELLENT')) {
+                        availabilityEl.style.color = '#2ecc71';
+                    } else if (info.availability.includes('GOOD')) {
+                        availabilityEl.style.color = '#3498db';
+                    } else if (info.availability.includes('MODERATE')) {
+                        availabilityEl.style.color = '#f39c12';
+                    } else if (info.availability.includes('LIMITED')) {
+                        availabilityEl.style.color = '#e74c3c';
+                    }
+                }
+            }
+        }
+
+        // Add event listener to pollutant selector
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('pollutant').addEventListener('change', function() {
+                updatePollutantInfo(this.value);
+            });
+            // Initialize with default
+            updatePollutantInfo('NO2');
+        });
+
+        async function loadTempoData() {
+            const pollutant = document.getElementById('pollutant').value;
+            currentPollutant = pollutant;  // Store for location queries
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            
+            // Update pollutant information
+            updatePollutantInfo(pollutant);
+            
+            if (!date) {
+                alert('Please select a date from available dates');
+                return;
+            }
+            if (!time) {
+                alert('Please select a time from available times');
+                return;
+            }
+
+            // Show loading overlay
+            document.getElementById('loadingOverlay').classList.add('active');
+            document.getElementById('info-status').textContent = 'Loading...';
+
+            try {
+                // NASA API Keys
+                const NASA_API_KEY = 'udla0kIvyGgjTYsR2dKgmwiAcqRi2JEqLoSwtpm2';  // NASA API
+                const EARTHDATA_TOKEN = 'eyJ0eXAiOiJKV1QiLCJvcmlnaW4iOiJFYXJ0aGRhdGEgTG9naW4iLCJzaWciOiJlZGxqd3RwdWJrZXlfb3BzIiwiYWxnIjoiUlMyNTYifQ.eyJ0eXBlIjoiVXNlciIsInVpZCI6InJhZHdhbl95YWhpYSIsImV4cCI6MTc2NDcwOTA4NiwiaWF0IjoxNzU5NTI1MDg2LCJpc3MiOiJodHRwczovL3Vycy5lYXJ0aGRhdGEubmFzYS5nb3YiLCJpZGVudGl0eV9wcm92aWRlciI6ImVkbF9vcHMiLCJhY3IiOiJlZGwiLCJhc3N1cmFuY2VfbGV2ZWwiOjN9.52A74oiqQfml73jbz0TiXfcub9tQe5S54QCB1qkSUTKG4ebq2PmobTd_dbze2k9Kevho97Ag_piLtlpiZwv-lgB3MbvapRsQuJR_PbNoVaYR8KVs5_kOuRQeopdfwr3DAqqpm_UH3jQdK6ZM0Ey1KMj22fklQjg4mUyPh6cbG8SUWRIZBa4ZjAdBOpgB9XK1q4STxCQwH_c_QZgtr1ImdFf6hKDMs2NPYG2My7ovSpnHVjBr5j54Agwpcs-J3ZQjUnvxj7tvPkLmPCcsPiuytyfnmQwwGMTBYyr2uDgMFSpZtKy1vJPKYnfdJV0O0agX2NwQ7jpjmHhvsH4bj80cnA';  // EarthData
+                const API_ENDPOINT = 'http://localhost:5000';  // Local development server
+                
+                // API call to backend server
+                const response = await fetch(`${API_ENDPOINT}/tempo-data`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${EARTHDATA_TOKEN}`,
+                        'X-NASA-API-KEY': NASA_API_KEY
+                    },
+                    body: JSON.stringify({
+                        pollutant: pollutant,
+                        date: date,
+                        time: time,
+                        format: 'geojson' // Request processed GeoJSON instead of raw NetCDF
+                    })
+                });
+
+                if (!response.ok) {
+                    // Try to extract server error details
+                    let serverError = 'Failed to fetch TEMPO data';
+                    try {
+                        const errJson = await response.json();
+                        const parts = [];
+                        if (errJson.error) parts.push(errJson.error);
+                        if (errJson.message) parts.push(errJson.message);
+                        if (errJson.granule_url) parts.push(`granule: ${errJson.granule_url}`);
+                        if (parts.length) serverError = parts.join(' | ');
+                    } catch (e) {
+                        try {
+                            const errText = await response.text();
+                            if (errText) serverError = errText;
+                        } catch (_) {}
+                    }
+                    document.getElementById('info-status').textContent = serverError;
+                    throw new Error(serverError);
+                }
+
+                const data = await response.json();
+                
+                // Remove previous layer if exists
+                if (currentLayer) {
+                    map.removeLayer(currentLayer);
+                }
+
+                // Display data on map
+                displayTempoData(data, pollutant);
+
+                // Update info panel
+                updateInfoPanel(pollutant, date, time, 'Data loaded successfully');
+
+            } catch (error) {
+                console.error('Error loading TEMPO data:', error);
+                alert('Error loading data: ' + error.message + '\n\nPlease ensure:\n1. Backend server is running\n2. API key is configured\n3. Date has available data');
+                document.getElementById('info-status').textContent = 'Error: ' + error.message;
+            } finally {
+                // Hide loading overlay
+                document.getElementById('loadingOverlay').classList.remove('active');
+            }
+        }
+
+        function displayTempoData(data, pollutant) {
+            // This function visualizes the GeoJSON data on the map
+            console.log('displayTempoData called with:', data);
+            console.log('Features count:', data?.features?.length || 0);
+
+            // Display GeoJSON on map
+            currentLayer = L.geoJSON(data, {
+                style: function(feature) {
+                    const value = feature.properties.value;
+                    // Normalize value for better color visualization
+                    const normalizedValue = normalizeValue(value, pollutant);
+                    return {
+                        fillColor: getColor(normalizedValue),
+                        weight: 1,
+                        opacity: 1,
+                        color: '#ffffff',
+                        fillOpacity: 0.8
+                    };
+                },
+                onEachFeature: function(feature, layer) {
+                    if (feature.properties) {
+                        const value = feature.properties.value || 'N/A';
+                        const unit = getPollutantUnit(pollutant);
+                        const normalizedValue = normalizeValue(value, pollutant);
+                        const quality = getAirQualityLevel(normalizedValue);
+                        const qualityColor = getQualityColor(quality);
+                        
+                        layer.bindPopup(
+                            `<div style="min-width: 200px;">` +
+                            `<strong style="font-size: 16px; color: ${qualityColor}">${pollutant}</strong><br>` +
+                            `<strong>Value:</strong> ${typeof value === 'number' ? value.toExponential(2) : value} ${unit}<br>` +
+                            `<strong>Air Quality:</strong> <span style="color: ${qualityColor}; font-weight: bold;">${quality}</span><br>` +
+                            `<strong>Lat:</strong> ${feature.properties.lat?.toFixed(4) || 'N/A'}°<br>` +
+                            `<strong>Lon:</strong> ${feature.properties.lon?.toFixed(4) || 'N/A'}°<br>` +
+                            `<hr style="margin: 5px 0;">` +
+                            `<small style="color: #666;">💡 Tip: Click on map to query specific locations</small>` +
+                            `</div>`
+                        );
+                    }
+                }
+            }).addTo(map);
+            console.log('GeoJSON layer added, layer object:', currentLayer);
+
+            // Ensure the map view shows the returned data
+            try {
+                const bounds = currentLayer.getBounds();
+                console.log('Layer bounds:', bounds);
+                if (bounds && bounds.isValid()) {
+                    map.fitBounds(bounds.pad(0.2));
+                    console.log('Map fitted to bounds');
+                }
+            } catch (e) {
+                console.error('Error fitting bounds:', e);
+            }
+
+            // Filter regions dropdown to entries whose centers lie inside data bounds
+            try {
+                const bounds = currentLayer.getBounds();
+                const regionSelect = document.getElementById('region');
+                const originalOptions = Array.from(regionSelect.options);
+                // Keep first option (North America) and optgroups; hide options out of bounds
+                originalOptions.forEach(opt => {
+                    if (!opt.value || opt.value === 'north_america') return;
+                    const region = regions[opt.value];
+                    if (!region) return;
+                    const inside = bounds && bounds.contains(L.latLng(region.center[0], region.center[1]));
+                    opt.disabled = !inside;
+                    opt.hidden = !inside;
+                });
+            } catch (e) {
+                console.warn('Region filtering skipped:', e);
+            }
+
+            // Calculate statistics
+            if (data && data.features && data.features.length > 0) {
+                console.log('Successfully rendered', data.features.length, 'features');
+                
+                // Calculate min/max values
+                const values = data.features.map(f => f.properties.value).filter(v => v != null);
+                const minValue = Math.min(...values);
+                const maxValue = Math.max(...values);
+                const avgValue = values.reduce((a,b) => a+b, 0) / values.length;
+                
+                // Update info panel average only if element exists
+                const avgEl = document.getElementById('info-average');
+                if (avgEl) avgEl.textContent = avgValue.toExponential(2);
+                
+                console.log('📊 Data Statistics:');
+                console.log('- Features:', data.features.length);
+                console.log('- Min:', minValue.toExponential(2));
+                console.log('- Max:', maxValue.toExponential(2));
+                console.log('- Avg:', avgValue.toExponential(2));
+                console.log('🗺️ MAP SHOULD NOW BE VISIBLE WITH COLORED POLYGONS!');
+                } else {
+                console.warn('No features, adding demo markers');
+                addDemoMarkers(pollutant);
+            }
+        }
+
+        function addDemoMarkers(pollutant) {
+            // Demo data for visualization testing
+            const demoLocations = [
+                { lat: 40.7128, lon: -74.0060, city: 'New York', value: Math.random() * 100 },
+                { lat: 34.0522, lon: -118.2437, city: 'Los Angeles', value: Math.random() * 100 },
+                { lat: 41.8781, lon: -87.6298, city: 'Chicago', value: Math.random() * 100 },
+                { lat: 29.7604, lon: -95.3698, city: 'Houston', value: Math.random() * 100 },
+                { lat: 33.4484, lon: -112.0740, city: 'Phoenix', value: Math.random() * 100 }
+            ];
+
+            const markers = [];
+            demoLocations.forEach(loc => {
+                const color = getColor(loc.value);
+                const circle = L.circleMarker([loc.lat, loc.lon], {
+                    radius: 15,
+                    fillColor: color,
+                    color: '#fff',
+                    weight: 2,
+                    opacity: 1,
+                    fillOpacity: 0.7
+                }).addTo(map);
+
+                const unit = getPollutantUnit(pollutant);
+                circle.bindPopup(
+                    `<strong>${loc.city}</strong><br>` +
+                    `${pollutant}: ${loc.value.toFixed(2)} ${unit}<br>` +
+                    `<em>(Demo Data)</em>`
+                );
+                markers.push(circle);
+            });
+
+            currentLayer = L.layerGroup(markers);
+        }
+
+        function normalizeValue(value, pollutant) {
+            // Normalize raw values to 0-100 scale for consistent color mapping
+            // This makes the data more visible on the map
+            
+            if (pollutant === 'NO2' || pollutant === 'HCHO' || pollutant === 'NO2_STRAT' || pollutant === 'NO2_TROP') {
+                // These are in molecules/cm² (scientific notation: e.g., 1e15)
+                // Typical range: 1e14 to 5e16
+                const normalized = ((value - 1e14) / (5e16 - 1e14)) * 100;
+                return Math.max(0, Math.min(100, normalized));
+            } else if (pollutant === 'O3' || pollutant === 'SO2') {
+                // These are in Dobson Units (DU)
+                // Typical range: 0-500 DU
+                const normalized = (value / 500) * 100;
+                return Math.max(0, Math.min(100, normalized));
+            }
+            
+            // Default: assume already normalized
+            return value;
+        }
+
+        function getColor(value) {
+            // Color scale based on concentration levels (0-100 scale)
+            return value > 80 ? '#990099' :  // Purple - Hazardous
+                   value > 60 ? '#ff0000' :  // Red - Very Unhealthy
+                   value > 40 ? '#ff9900' :  // Orange - Unhealthy
+                   value > 20 ? '#ffff00' :  // Yellow - Moderate
+                                '#00ff00';   // Green - Good
+        }
+
+        function getPollutantUnit(pollutant) {
+            const units = {
+                'NO2': 'molecules/cm²',
+                'O3': 'DU',
+                'HCHO': 'molecules/cm²',
+                'SO2': 'DU',
+                'NO2_STRAT': 'molecules/cm²',
+                'NO2_TROP': 'molecules/cm²',
+                'CLOUD': 'units'
+            };
+            return units[pollutant] || 'units';
+        }
+
+        function updateInfoPanel(pollutant, date, time, status) {
+            const pollutantNames = {
+                'NO2': 'Nitrogen Dioxide (NO₂)',
+                'O3': 'Ozone (O₃)',
+                'HCHO': 'Formaldehyde (HCHO)',
+                'SO2': 'Sulfur Dioxide (SO₂)',
+                'NO2_STRAT': 'NO₂ Stratospheric Column',
+                'NO2_TROP': 'NO₂ Tropospheric Column',
+                'CLOUD': 'Cloud Products'
+            };
+
+            document.getElementById('info-pollutant').textContent = pollutantNames[pollutant] || pollutant;
+            document.getElementById('info-datetime').textContent = `${date} ${time} UTC`;
+            document.getElementById('info-status').textContent = status;
+        }
+    </script>
+
+    <script>
+        async function refreshAuthUI(){
+            try {
+                const resp = await fetch('http://localhost:5000/auth/me', { credentials: 'include' });
+                const data = await resp.json();
+                const loginLink = document.getElementById('login-link');
+                const profileMenu = document.getElementById('profile-menu');
+                const avatar = document.getElementById('profile-avatar');
+                const info = document.getElementById('profile-info');
+                if (data && data.authenticated){
+                    if (loginLink) loginLink.style.display = 'none';
+                    if (profileMenu) profileMenu.style.display = 'inline-block';
+                    const name = (data.username || (data.email||'U')).trim();
+                    avatar.textContent = (name[0]||'U').toUpperCase();
+                    if (info) info.textContent = `${data.username || ''} ${data.email ? '('+data.email+')':''}`.trim();
+                } else {
+                    if (loginLink) loginLink.style.display = 'inline-block';
+                    if (profileMenu) profileMenu.style.display = 'none';
+                }
+            } catch (err) {
+                console.error('Auth check failed:', err);
+            }
+        }
+
+        async function doLogout(){
+            try {
+                await fetch('http://localhost:5000/auth/logout', { method:'POST', credentials:'include' });
+                window.location.href = 'AQI24-main/index.html';
+            } catch (err) {
+                alert('Logout failed');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            refreshAuthUI();
+            const logoutBtn = document.getElementById('logout-btn');
+            if (logoutBtn) logoutBtn.addEventListener('click', (e) => { e.preventDefault(); doLogout(); });
+            const avatar = document.getElementById('profile-avatar');
+            const dropdown = document.getElementById('profile-dropdown');
+            if (avatar && dropdown) {
+                avatar.addEventListener('click', () => dropdown.classList.toggle('show'));
+                document.addEventListener('click', (e) => {
+                    if (!e.target.closest('.profile-menu')) dropdown.classList.remove('show');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
